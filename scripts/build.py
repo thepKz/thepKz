@@ -8,6 +8,11 @@ Run:  python scripts/build.py
 import json, os, sys, datetime, urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape as esc
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from theme import *
+from kit import svg, corners, coin, sparkle, ROOT as _KROOT
+from hero3d import hero
+from donate3d import donate
 
 USER = "thepKz"
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,13 +20,6 @@ ASSETS = ROOT / "assets"
 SNAP = ROOT / "data" / "snapshot.json"
 
 # ---- palette: luxury gold on obsidian, neon cyan / magenta accents ----------
-BG, BG2 = "#07060c", "#0d0b16"
-GOLD, GOLD_HI, GOLD_LO = "#E8C170", "#F8EBC0", "#9C6F22"
-CYAN, MAG, VIO, GRN = "#00F0FF", "#FF2E88", "#8B5CF6", "#39FF88"
-TXT, DIM = "#F3ECDC", "#D2C49E"
-CREAM, WARM = "#F1E9D8", "#E4D9BC"
-MONO = "'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace"
-SANS = "'Segoe UI','Helvetica Neue',Arial,sans-serif"
 
 LANG_SHORT = {"TypeScript": "TS", "JavaScript": "JS", "Python": "PY"}
 LANG_COLOR = {"TypeScript": CYAN, "JavaScript": GOLD, "HTML": MAG, "CSS": VIO,
@@ -58,36 +56,8 @@ def fetch_data():
 
 
 # ------------------------------------------------------------- svg kit -------
-def svg(w, h, body, title, extra_defs=""):
-    return f'''<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(title)}">
-<title>{esc(title)}</title>
-<defs>
-<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{GOLD_HI}"/><stop offset=".5" stop-color="{GOLD}"/><stop offset="1" stop-color="{GOLD_LO}"/></linearGradient>
-<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{GOLD_HI}"/><stop offset=".3" stop-color="{GOLD}"/><stop offset=".55" stop-color="{GOLD_LO}"/><stop offset=".8" stop-color="{GOLD}"/><stop offset="1" stop-color="{GOLD_HI}"/></linearGradient>
-<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG2}"/><stop offset="1" stop-color="{BG}"/></linearGradient>
-<filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="glow2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
-<clipPath id="round"><rect width="{w}" height="{h}" rx="14"/></clipPath>
-{extra_defs}
-</defs>
-<g clip-path="url(#round)">
-<rect width="{w}" height="{h}" fill="url(#panel)"/>
-{body}
-<rect width="{w}" height="{h}" fill="url(#scan)"/>
-</g>
-<rect x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="14" fill="none" stroke="url(#edge)" stroke-opacity=".9" stroke-width="1.6"/>
-<rect x="5" y="5" width="{w-10}" height="{h-10}" rx="10" fill="none" stroke="{GOLD}" stroke-opacity=".22"/>
-</svg>
-'''
 
 
-def corners(w, h, c=GOLD, s=22, m=14):
-    p = []
-    for x, y, dx, dy in ((m, m, 1, 1), (w-m, m, -1, 1), (m, h-m, 1, -1), (w-m, h-m, -1, -1)):
-        p.append(f'<path d="M{x} {y+dy*s} V{y} H{x+dx*s}" fill="none" stroke="{c}" stroke-width="2" opacity=".9"/>')
-    return "".join(p)
 
 
 def write(name, content):
@@ -97,120 +67,6 @@ def write(name, content):
 
 
 # ---------------------------------------------------------------- hero -------
-def hero(d):
-    """Dark-luxe cyberpunk: one spotlit monogram stage, asymmetric type, quiet rails."""
-    import random, math
-    rnd = random.Random(23)
-    W, H = 1000, 470
-    n_repos = d["user"]["public_repos"]
-    stars = sum(r["stargazers_count"] for r in d["repos"] if not r["fork"])
-    CX, CY = 765, 222            # monogram centre
-    CREAM = "#F1E9D8"
-    defs, body = [], []
-    defs.append(
-        f'<radialGradient id="vig" cx=".72" cy=".42" r=".75"><stop offset="0" stop-color="#1c1426"/><stop offset=".55" stop-color="#0c0912"/><stop offset="1" stop-color="#050408"/></radialGradient>'
-        f'<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GOLD_HI}" stop-opacity=".30"/><stop offset=".6" stop-color="{GOLD}" stop-opacity=".07"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></linearGradient>'
-        f'<linearGradient id="nm" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="0"><stop offset="0" stop-color="{CREAM}"/><stop offset=".38" stop-color="{CREAM}"/><stop offset=".5" stop-color="{GOLD}"/><stop offset=".62" stop-color="{CREAM}"/><stop offset="1" stop-color="{CREAM}"/>'
-        f'<animateTransform attributeName="gradientTransform" type="translate" values="-640 0;640 0" dur="6.5s" begin="1.6s" repeatCount="indefinite"/></linearGradient>'
-        f'<linearGradient id="hexf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2033"/><stop offset=".5" stop-color="#120d1a"/><stop offset="1" stop-color="#0a0710"/></linearGradient>'
-        f'<linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#07050b"/><stop offset="1" stop-color="#07050b" stop-opacity="0"/></linearGradient>'
-        f'<linearGradient id="fadeR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#07050b"/><stop offset="1" stop-color="#07050b" stop-opacity="0"/></linearGradient>'
-        f'<radialGradient id="floor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{GOLD}" stop-opacity=".45"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>')
-    body.append(f'<rect width="{W}" height="{H}" fill="url(#vig)"/>')
-
-    # --- far skyline (cool, very dim) + near skyline (warm black) -----------------
-    def skyline(base, hmin, hmax, fill, seed, left_cap=None, win=0):
-        r2 = random.Random(seed); x, out = 0, []
-        while x < W:
-            bw = r2.randint(24, 56); bh = r2.randint(hmin, hmax)
-            if left_cap and x < 560: bh = min(bh, left_cap)
-            out.append(f'<rect x="{x}" y="{base-bh}" width="{bw-2}" height="{bh}" fill="{fill}"/>')
-            for _ in range(r2.randint(0, win)):
-                wx = x + r2.randint(3, max(4, bw-8)); wy = base - r2.randint(5, max(6, bh-3)); c = r2.choice([GOLD, GOLD, CYAN, MAG])
-                out.append(f'<rect x="{wx}" y="{wy}" width="2" height="2" fill="{c}"><animate attributeName="opacity" values=".85;.1;.85" dur="{r2.uniform(3,8):.1f}s" begin="-{r2.uniform(0,7):.1f}s" repeatCount="indefinite"/></rect>')
-            x += bw
-        return "".join(out)
-    body.append(f'<g opacity=".9">{skyline(408, 60, 150, "#0f0b19", 5)}</g>')
-    body.append(skyline(408, 14, 70, "#07050b", 9, left_cap=34, win=3))
-
-    # --- spotlight cone + stage floor -------------------------------------------
-    body.append(f'<polygon points="{CX-14},0 {CX+14},0 {CX+190},408 {CX-190},408" fill="url(#cone)"><animate attributeName="opacity" values=".75;1;.75" dur="6s" repeatCount="indefinite"/></polygon>')
-    body.append(f'<ellipse cx="{CX}" cy="360" rx="210" ry="30" fill="url(#floor)"/>')
-    for i, (rx, ry) in enumerate(((70, 10), (130, 18), (190, 26))):
-        body.append(f'<ellipse cx="{CX}" cy="360" rx="{rx}" ry="{ry}" fill="none" stroke="{CYAN if i==1 else GOLD}" stroke-opacity=".5" stroke-width="1">'
-                    f'<animate attributeName="stroke-opacity" values=".08;.7;.08" dur="4.5s" begin="{i*.9}s" repeatCount="indefinite"/></ellipse>')
-    # floor perspective lines (stage only)
-    body.append("".join(f'<line x1="{CX+i*14}" y1="338" x2="{CX+i*44}" y2="392" stroke="{CYAN}" stroke-opacity=".22"/>' for i in range(-9, 10)))
-
-    # --- rain (atmosphere, very low key) ------------------------------------------
-    rain = []
-    for _ in range(38):
-        x = rnd.uniform(0, W+60); dur = rnd.uniform(1.6, 3.2); ln = rnd.randint(10, 22)
-        rain.append(f'<line x1="0" y1="0" x2="-3" y2="{ln}" stroke="{CYAN}" stroke-opacity="{rnd.uniform(.10,.24):.2f}" transform="translate({x:.0f} -30)">'
-                    f'<animateTransform attributeName="transform" type="translate" values="{x:.0f} -30;{x-70:.0f} {H+20}" dur="{dur:.1f}s" begin="-{rnd.uniform(0,3):.1f}s" repeatCount="indefinite"/></line>')
-    body.append("".join(rain))
-
-    # --- monogram artefact -------------------------------------------------------
-    hexpts = " ".join(f"{CX+62*math.cos(math.radians(60*k-90)):.1f},{CY+62*math.sin(math.radians(60*k-90)):.1f}" for k in range(6))
-    hexin = " ".join(f"{CX+52*math.cos(math.radians(60*k-90)):.1f},{CY+52*math.sin(math.radians(60*k-90)):.1f}" for k in range(6))
-    rot = lambda a, b, dur: f'<animateTransform attributeName="transform" type="rotate" values="{a} {CX} {CY};{b} {CX} {CY}" dur="{dur}s" repeatCount="indefinite"/>'
-    body.append(
-        f'<g>'
-        f'<circle cx="{CX}" cy="{CY}" r="132" fill="none" stroke="{GOLD}" stroke-opacity=".55" stroke-width="7" stroke-dasharray="1 8.2">{rot(0,360,120)}</circle>'
-        f'<circle cx="{CX}" cy="{CY}" r="112" fill="none" stroke="{GOLD_HI}" stroke-opacity=".35"/>'
-        f'<circle cx="{CX}" cy="{CY}" r="94" fill="none" stroke="{CYAN}" stroke-opacity=".75" stroke-width="1.6" stroke-dasharray="90 40 14 40" filter="url(#glow)">{rot(360,0,36)}</circle>'
-        f'<g>{rot(0,360,14)}<circle cx="{CX+112}" cy="{CY}" r="3.4" fill="{GOLD_HI}" filter="url(#glow)"/></g>'
-        f'<polygon points="{hexpts}" fill="url(#hexf)" stroke="{GOLD}" stroke-width="1.6"/>'
-        f'<polygon points="{hexin}" fill="none" stroke="{GOLD_HI}" stroke-opacity=".28"/>'
-        f'<text x="{CX}" y="{CY+24}" text-anchor="middle" font-family="{SANS}" font-weight="800" font-size="70" fill="{CREAM}" filter="url(#glow)">T</text>'
-        f'<rect x="{CX-62}" y="{CY-70}" width="22" height="140" fill="#fff" opacity="0" transform="skewX(-20)"><animate attributeName="x" values="{CX-90};{CX+70}" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.10;0" dur="5s" repeatCount="indefinite"/></rect>'
-        f'</g>')
-    # HUD callouts around the artefact
-    body.append(f'<g font-family="{MONO}" font-size="10" letter-spacing="2" fill="{DIM}">'
-                f'<line x1="{CX-176}" y1="{CY-84}" x2="{CX-140}" y2="{CY-84}" stroke="{GOLD}" stroke-opacity=".6"/><text x="{CX-182}" y="{CY-81}" text-anchor="end">FULL-STACK</text>'
-                f'<line x1="{CX-176}" y1="{CY+70}" x2="{CX-140}" y2="{CY+70}" stroke="{CYAN}" stroke-opacity=".6"/><text x="{CX-182}" y="{CY+73}" text-anchor="end">MICROSERVICES</text></g>')
-
-    # --- rails ----------------------------------------------------------------------
-    body.append(f'<g font-family="{MONO}" font-size="11" letter-spacing="3" fill="{DIM}">'
-                f'<circle cx="38" cy="31" r="3" fill="{GRN}"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" repeatCount="indefinite"/></circle>'
-                f'<text x="50" y="35">MINTHEP // PORTFOLIO</text><text x="{W-38}" y="35" text-anchor="end">UID 107271915 · 2022—2026</text></g>'
-                f'<line x1="38" y1="48" x2="{W-38}" y2="48" stroke="{GOLD}" stroke-opacity=".28"/>')
-
-    # --- type block (asymmetric, left) ---------------------------------------------
-    nattr = f'font-family="{SANS}" font-weight="800" font-size="84" letter-spacing="2" fill="url(#nm)"'
-    for ln, y, delay in (("MAI TẤN", 146, 0.15), ("THÉP", 226, 0.45)):
-        cid = f"rv{delay}".replace(".", "")
-        defs.append(f'<clipPath id="{cid}"><rect x="40" y="{y-80}" width="0" height="100"><animate attributeName="width" values="0;520" dur="1.1s" begin="{delay}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"/></rect></clipPath>')
-        g = (f'<text x="56" y="{y}" {nattr} fill="{CYAN}" opacity=".6" style="mix-blend-mode:screen">{ln}<animateTransform attributeName="transform" type="translate" calcMode="discrete" values="0 0;0 0;6 0;-4 0;0 0;0 0" keyTimes="0;.9;.915;.93;.945;1" dur="7s" begin="2s" repeatCount="indefinite"/></text>')
-        body.append(f'<g clip-path="url(#{cid})">{g.replace("fill=\"url(#nm)\" fill=\"" + CYAN + "\"", "fill=\"" + CYAN + "\"")}'
-                    f'<text x="56" y="{y}" {nattr} filter="url(#glow)" opacity=".9">{ln}</text></g>')
-    body.append(f'<text x="58" y="268" font-family="{SANS}" font-weight="300" font-size="19" letter-spacing="5" fill="{GOLD}">FULL-STACK SOFTWARE ENGINEER</text>'
-                f'<line x1="58" y1="282" x2="330" y2="282" stroke="{GOLD}" stroke-opacity=".5"/><rect x="58" y="281" width="40" height="2" fill="{GOLD_HI}"><animate attributeName="x" values="58;290;58" dur="5s" repeatCount="indefinite"/></rect>')
-    phrases = ["> from requirements to production_", "> maps · 3D digital twins · AI agents_", "> react · nestjs · flutter · postgis_"]
-    CYC, SLOT = 15, 5
-    for i, ph in enumerate(phrases):
-        cw = len(ph) * 9.9; cid = f"tp{i}"
-        defs.append(f'<clipPath id="{cid}"><rect x="58" y="298" height="24" width="0"><animate attributeName="width" values="0;{cw:.0f};{cw:.0f};0;0" keyTimes="0;.15;.30;.31;1" dur="{CYC}s" begin="{i*SLOT+1.2}s" repeatCount="indefinite"/></rect></clipPath>')
-        body.append(f'<text x="58" y="316" font-family="{MONO}" font-size="16" fill="{CREAM}" clip-path="url(#{cid})" xml:space="preserve">{esc(ph)}</text>')
-    body.append(f'<g font-family="{MONO}" font-size="11" letter-spacing="2">'
-                f'<rect x="58" y="332" width="188" height="26" rx="13" fill="{GRN}" fill-opacity=".07" stroke="{GRN}" stroke-opacity=".6"/>'
-                f'<circle cx="75" cy="345" r="3.5" fill="{GRN}"><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>'
-                f'<text x="88" y="349" fill="{GRN}">OPEN TO WORK</text>'
-                f'<rect x="256" y="332" width="170" height="26" rx="13" fill="none" stroke="{GOLD}" stroke-opacity=".5"/><text x="271" y="349" fill="{GOLD}">HÀ NỘI · REMOTE</text></g>')
-
-    # --- bottom rail: marquee -------------------------------------------------------
-    S = "TYPESCRIPT  //  REACT  //  NEXT.JS  //  NESTJS  //  SPRING BOOT  //  FLUTTER  //  POSTGIS  //  THREE.JS  //  DOCKER  //  "
-    S = S * 2; wt = len(S) * 10.2
-    body.append(f'<line x1="38" y1="412" x2="{W-38}" y2="412" stroke="{GOLD}" stroke-opacity=".28"/>'
-                f'<g font-family="{MONO}" font-size="12" letter-spacing="3" fill="{DIM}"><g><animateTransform attributeName="transform" type="translate" values="0 0;-{wt:.0f} 0" dur="46s" repeatCount="indefinite"/>'
-                f'<text x="38" y="440" textLength="{wt:.0f}" lengthAdjust="spacing" xml:space="preserve">{S}</text><text x="{38+wt:.0f}" y="440" textLength="{wt:.0f}" lengthAdjust="spacing" xml:space="preserve">{S}</text></g></g>'
-                f'<rect x="0" y="416" width="90" height="40" fill="url(#fadeL)"/><rect x="{W-90}" y="416" width="90" height="40" fill="url(#fadeR)"/>'
-                f'<g font-family="{MONO}" font-size="11" letter-spacing="2" fill="{GOLD}"><text x="38" y="462" opacity=".0"></text></g>')
-    # one slow scan line
-    defs.append(f'<linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{CYAN}" stop-opacity="0"/><stop offset=".5" stop-color="{CYAN}" stop-opacity=".07"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></linearGradient>')
-    body.append(f'<rect y="-90" width="{W}" height="90" fill="url(#sw)"><animate attributeName="y" values="-90;{H}" dur="9s" repeatCount="indefinite"/></rect>')
-    body.append(corners(W, H, GOLD, 18, 12))
-    return svg(W, H, "".join(body), "Mai Tan Thep — Full-stack software engineer", "".join(defs))
 
 
 # ------------------------------------------------------------ section head ---
@@ -288,19 +144,8 @@ FEATURED = [  # source of truth: minthep.com "WORKS"  (name, tag, desc, chips, c
 import base64, textwrap
 
 
-def coin(cx, cy, r, delay=0.0, flip=True, dur=5.0):
-    """Cash coin (round, square hole) that floats and spins about its vertical axis."""
-    k = r * .34
-    flip_anim = (f'<animateTransform attributeName="transform" type="scale" values="1 1;.12 1;1 1;1 1" keyTimes="0;.18;.36;1" dur="{dur}s" begin="{delay}s" repeatCount="indefinite"/>' if flip else "")
-    return (f'<g transform="translate({cx} {cy})"><animateTransform attributeName="transform" additive="sum" type="translate" values="0 0;0 -9;0 0" dur="{dur+1.5}s" begin="-{delay}s" repeatCount="indefinite"/>'
-            f'<g>{flip_anim}<circle r="{r}" fill="url(#gold)" stroke="{GOLD_HI}" stroke-width="1.2"/><circle r="{r*.82:.1f}" fill="none" stroke="{GOLD_LO}" stroke-width="1.2"/>'
-            f'<rect x="{-k:.1f}" y="{-k:.1f}" width="{2*k:.1f}" height="{2*k:.1f}" fill="{BG}" stroke="{GOLD_LO}" stroke-width="1"/>'
-            f'<path d="M{-r*.55:.1f} {-r*.55:.1f} A{r*.8:.1f} {r*.8:.1f} 0 0 1 {r*.2:.1f} {-r*.78:.1f}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/></g></g>')
 
 
-def sparkle(x, y, s=7, delay=0.0, col=GOLD_HI):
-    return (f'<path d="M{x} {y-s} L{x+s*.25} {y-s*.25} L{x+s} {y} L{x+s*.25} {y+s*.25} L{x} {y+s} L{x-s*.25} {y+s*.25} L{x-s} {y} L{x-s*.25} {y-s*.25} Z" fill="{col}" opacity="0">'
-            f'<animate attributeName="opacity" values="0;1;0" dur="2.8s" begin="{delay}s" repeatCount="indefinite"/></path>')
 
 
 def foil_defs():
@@ -308,79 +153,6 @@ def foil_defs():
 
 
 # ------------------------------------------------------------------ donate ---
-def donate():
-    W, H = 1000, 540
-    CX = 745
-    b, defs = [], []
-    defs.append(
-        f'<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GOLD_HI}" stop-opacity=".30"/><stop offset=".7" stop-color="{GOLD}" stop-opacity=".06"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></linearGradient>'
-        f'<radialGradient id="floor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{GOLD}" stop-opacity=".5"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>'
-        f'<radialGradient id="vig2" cx=".74" cy=".45" r=".7"><stop offset="0" stop-color="#241a14"/><stop offset=".6" stop-color="#0c0910"/><stop offset="1" stop-color="#050408"/></radialGradient>'
-        f'<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-        f'<clipPath id="qrclip"><rect x="0" y="0" width="300" height="318" rx="15"/></clipPath>')
-    b.append(f'<rect width="{W}" height="{H}" fill="url(#vig2)"/>')
-    # spotlight + floor
-    b.append(f'<polygon points="{CX-20},0 {CX+20},0 {CX+260},470 {CX-260},470" fill="url(#cone)"><animate attributeName="opacity" values=".7;1;.7" dur="6s" repeatCount="indefinite"/></polygon>')
-    b.append(f'<ellipse cx="{CX}" cy="472" rx="240" ry="30" fill="url(#floor)"/>')
-    for i, (rx, ry) in enumerate(((90, 12), (160, 20), (230, 28))):
-        b.append(f'<ellipse cx="{CX}" cy="472" rx="{rx}" ry="{ry}" fill="none" stroke="{GOLD}" stroke-opacity=".5"><animate attributeName="stroke-opacity" values=".06;.7;.06" dur="4.5s" begin="{i*.9}s" repeatCount="indefinite"/></ellipse>')
-    # holo ring behind the slab
-    b.append(f'<g><circle cx="{CX}" cy="262" r="238" fill="none" stroke="{GOLD}" stroke-opacity=".45" stroke-width="6" stroke-dasharray="1 9">'
-             f'<animateTransform attributeName="transform" type="rotate" values="0 {CX} 262;360 {CX} 262" dur="150s" repeatCount="indefinite"/></circle>'
-             f'<circle cx="{CX}" cy="262" r="214" fill="none" stroke="{CYAN}" stroke-opacity=".6" stroke-width="1.4" stroke-dasharray="110 50 16 50" filter="url(#glow)">'
-             f'<animateTransform attributeName="transform" type="rotate" values="360 {CX} 262;0 {CX} 262" dur="60s" repeatCount="indefinite"/></circle></g>')
-    # --- 3D slab -----------------------------------------------------------------
-    bx, by, bw, bh = CX - 164, 96, 328, 346
-    layers = []
-    n = 16
-    for i in range(n, 0, -1):
-        t = i / n
-        col = f"#{int(0x9C*(1-t)+0x24*t):02x}{int(0x6F*(1-t)+0x16*t):02x}{int(0x22*(1-t)+0x06*t):02x}"
-        layers.append(f'<rect x="{bx+i*1.0:.1f}" y="{by+i*1.45:.1f}" width="{bw}" height="{bh}" rx="26" fill="{col}"/>')
-    face = (f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="26" fill="url(#gold)"/>'
-            f'<rect x="{bx+4}" y="{by+4}" width="{bw-8}" height="{bh-8}" rx="22" fill="none" stroke="{GOLD_HI}" stroke-opacity=".7"/>'
-            f'<rect x="{bx+11}" y="{by+11}" width="{bw-22}" height="{bh-22}" rx="18" fill="#0a0710"/>')
-    qr_b64 = base64.b64encode((ROOT / "data" / "donate-qr.png").read_bytes()).decode()
-    img = (f'<g transform="translate({bx+14} {by+14})"><g clip-path="url(#qrclip)"><image href="data:image/png;base64,{qr_b64}" width="300" height="318" preserveAspectRatio="none"/>'
-           f'<rect x="-120" y="-10" width="70" height="340" fill="url(#sheen)" transform="skewX(-18)" opacity=".7"><animate attributeName="x" values="-120;420" dur="5.5s" begin="1s" repeatCount="indefinite"/></rect></g></g>')
-    # corner studs
-    studs = "".join(f'<circle cx="{x}" cy="{y}" r="3.2" fill="{GOLD_HI}" stroke="{GOLD_LO}"/>' for x, y in ((bx+13, by+13), (bx+bw-13, by+13), (bx+13, by+bh-13), (bx+bw-13, by+bh-13)))
-    b.append(f'<g transform="translate({CX} 270) skewY(-3) translate({-CX} -270)"><g>'
-             f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="5s" repeatCount="indefinite"/>'
-             f'{"".join(layers)}{face}{img}{studs}</g></g>')
-    # coins + sparkles
-    for (x, y, r, dl) in ((556, 150, 22, 0), (948, 190, 18, 1.2), (584, 430, 17, 2.1), (934, 410, 24, .6), (824, 58, 15, 1.7)):
-        b.append(coin(x, y, r, dl))
-    for (x, y, s, dl) in ((600, 80, 8, 0), (900, 120, 6, .9), (520, 300, 6, 1.7), (970, 300, 7, 2.2), (700, 40, 5, 1.2), (880, 480, 6, .4)):
-        b.append(sparkle(x, y, s, dl))
-    # scan prompt under the slab
-    b.append(f'<g font-family="{MONO}" font-size="12" letter-spacing="4" fill="{GOLD_HI}"><rect x="{CX-86}" y="490" width="172" height="28" rx="14" fill="{BG}" fill-opacity=".85" stroke="{GOLD}" stroke-opacity=".7"/>'
-             f'<text x="{CX+8}" y="508" text-anchor="middle">SCAN TO TIP</text>'
-             f'<path d="M{CX-66} 505 l5 -7 l5 7" fill="none" stroke="{GOLD}" stroke-width="1.6"><animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/></path></g>')
-    # --- copy -------------------------------------------------------------------------
-    b.append(f'<text x="56" y="78" font-family="{MONO}" font-size="12" letter-spacing="4" fill="{GOLD}">ỦNG HỘ  ·  DONATE</text>'
-             f'<line x1="56" y1="92" x2="150" y2="92" stroke="{GOLD}"/>'
-             f'<text x="56" y="146" font-family="{SANS}" font-weight="800" font-size="38" fill="{CREAM}">Mời mình một ly cà phê,</text>'
-             f'<text x="56" y="192" font-family="{SANS}" font-weight="800" font-size="38" fill="url(#gold)">để dự án còn chạy tiếp.</text>')
-    para = textwrap.wrap("Mã nguồn, bài viết và công cụ mình chia sẻ đều miễn phí. Nếu chúng giúp được bạn, một khoản ủng hộ nhỏ là động lực rất lớn để mình tiếp tục xây và chia sẻ.", 58)
-    for i, ln in enumerate(para):
-        b.append(f'<text x="56" y="{232+i*23}" font-family="{SANS}" font-size="15" fill="{WARM}">{esc(ln)}</text>')
-    steps = ["Mở MoMo hoặc app ngân hàng hỗ trợ VietQR", "Quét mã QR bên cạnh", "Nhập số tiền tuỳ tâm — cảm ơn bạn!"]
-    y0 = 232 + len(para) * 23 + 24
-    for i, st in enumerate(steps):
-        y = y0 + i * 46
-        b.append(f'<circle cx="74" cy="{y}" r="15" fill="{GOLD}" fill-opacity=".1" stroke="{GOLD}"/>'
-                 f'<text x="74" y="{y+5}" text-anchor="middle" font-family="{MONO}" font-size="14" fill="{GOLD_HI}">{i+1}</text>'
-                 f'<text x="104" y="{y+5}" font-family="{SANS}" font-size="16" fill="{CREAM}">{esc(st)}</text>')
-        if i < len(steps) - 1:
-            b.append(f'<line x1="74" y1="{y+16}" x2="74" y2="{y+30}" stroke="{GOLD}" stroke-opacity=".45"/>')
-    cy = y0 + len(steps) * 46 + 4
-    x = 58
-    for t in ("MoMo", "VietQR", "napas 247"):
-        w = len(t) * 9 + 30
-        b.append(f'<rect x="{x}" y="{cy}" width="{w}" height="28" rx="14" fill="none" stroke="{GOLD}" stroke-opacity=".7"/><text x="{x+w/2}" y="{cy+18}" text-anchor="middle" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{GOLD_HI}">{t}</text>')
-        x += w + 10
-    return svg(W, H, "".join(b), "Donate: scan the VietQR code with MoMo or any banking app", "".join(defs))
 
 
 # ------------------------------------------------------------ trajectory -----
@@ -439,8 +211,7 @@ def sweep_defs(gid="nm", span=700, dur=7):
 def section(num, title, sub):
     W, H = 1000, 96
     defs = sweep_defs("nm", 800, 8)
-    b = [f'<rect width="{W}" height="{H}" fill="url(#panel)"/>',
-         f'<radialGradient id="hg" cx=".08" cy=".5" r=".6"><stop offset="0" stop-color="{GOLD}" stop-opacity=".18"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient><rect width="{W}" height="{H}" fill="url(#hg)"/>',
+    b = [f'<radialGradient id="hg" cx=".08" cy=".5" r=".6"><stop offset="0" stop-color="{GOLD}" stop-opacity=".18"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient><rect width="{W}" height="{H}" fill="url(#hg)"/>',
          f'<text x="{W-30}" y="88" text-anchor="end" font-family="{SANS}" font-weight="800" font-size="104" fill="none" stroke="{GOLD}" stroke-opacity=".22" stroke-width="1.2">{num}</text>',
          f'<circle cx="64" cy="48" r="38" fill="none" stroke="{GOLD}" stroke-opacity=".5" stroke-width="3" stroke-dasharray="1 7"><animateTransform attributeName="transform" type="rotate" values="0 64 48;360 64 48" dur="40s" repeatCount="indefinite"/></circle>',
          f'<polygon points="{hexpts(64,48,29)}" fill="#120d1a" stroke="url(#edge)" stroke-width="2"/>',
@@ -633,7 +404,7 @@ def button(fname, label, sub, col):
          f'<text x="68" y="28" font-family="{SANS}" font-weight="800" font-size="15" letter-spacing="3" fill="{col}">{esc(label)}</text>'
          f'<text x="68" y="45" font-family="{MONO}" font-size="10" letter-spacing="1" fill="{WARM}">{esc(sub)}</text>'
          f'<rect x="-50" y="0" width="40" height="{H}" fill="url(#shim)" transform="skewX(-20)"><animate attributeName="x" values="-50;{W+40}" dur="4s" repeatCount="indefinite"/></rect>')
-    return svg(W, H, b, f"{label} link", defs).replace('rx="14"', 'rx="12"')
+    return svg(W, H, b, f"{label} link", defs, amb=False).replace('rx="14"', 'rx="12"')
 
 
 # ------------------------------------------------------- divider / footer ----
@@ -648,7 +419,7 @@ def divider():
             b.append(f'<path d="M{x} 17 L{x+5} 22 L{x} 27 L{x-5} 22 Z" fill="{BG}" stroke="{GOLD}" stroke-opacity="{.9 - dx/400:.2f}"/>')
     b.append(f'<circle cx="500" cy="22" r="19" fill="none" stroke="{GOLD}" stroke-opacity=".5" stroke-dasharray="2 4"><animateTransform attributeName="transform" type="rotate" values="0 500 22;360 500 22" dur="14s" repeatCount="indefinite"/></circle>')
     b.append(coin(500, 22, 11, 0, True, 6))
-    out = svg(W, H, "".join(b), "divider", defs)
+    out = svg(W, H, "".join(b), "divider", defs, amb=False)
     out = out.replace(f'<rect width="{W}" height="{H}" fill="url(#panel)"/>', "").replace(f'<rect width="{W}" height="{H}" fill="url(#scan)"/>', "")
     i = out.index('<rect x=".75"'); j = out.index('</svg>')
     return out[:i] + out[j:]
@@ -673,7 +444,7 @@ def footer(d):
         x += bw
     for _ in range(26):
         rx_ = rnd.uniform(0, W + 40); dur = rnd.uniform(1.8, 3.4)
-        b.append(f'<line x2="-3" y2="{rnd.randint(10,20)}" stroke="{CYAN}" stroke-opacity="{rnd.uniform(.1,.22):.2f}"><animateTransform attributeName="transform" type="translate" values="{rx_:.0f} -20;{rx_-60:.0f} {H+10}" dur="{dur:.1f}s" begin="-{rnd.uniform(0,3):.1f}s" repeatCount="indefinite"/></line>')
+        b.append(f'<line x2="-3" y2="{rnd.randint(10,20)}" stroke="{CYAN}" stroke-opacity="{rnd.uniform(.1,.22):.2f}"><animateTransform attributeName="transform" type="translate" values="{rx_:.0f} -20;{rx_-60:.0f} {H+10}" dur="{dur:.1f}s" data-lin="1" begin="-{rnd.uniform(0,3):.1f}s" repeatCount="indefinite"/></line>')
     b.append(f'<ellipse cx="500" cy="{H-22}" rx="250" ry="14" fill="url(#floor)"/>')
     b.append(f'<text x="500" y="50" text-anchor="middle" font-family="{MONO}" font-size="12" letter-spacing="7" fill="{GOLD}">CONNECTION CLOSED  ·  THANKS FOR STOPPING BY</text>')
     b.append(f'<line x1="330" y1="66" x2="670" y2="66" stroke="{GOLD}" stroke-opacity=".5"/><path d="M500 60 l6 6 l-6 6 l-6 -6 Z" fill="{BG}" stroke="{GOLD}"/>')
@@ -684,7 +455,7 @@ def footer(d):
     for (sx, sy, s, dl) in ((260, 60, 6, 0), (740, 70, 7, .8), (60, 90, 5, 1.6), (950, 100, 5, 2.2)):
         b.append(sparkle(sx, sy, s, dl))
     b.append(corners(W, H, GOLD, 18, 12))
-    return svg(W, H, "".join(b), "Footer", defs)
+    return svg(W, H, "".join(b), "Footer", defs, amb=False)
 
 
 # ------------------------------------------------------------------ main -----

@@ -1,0 +1,8 @@
+"""Design tokens shared by every generator: luxury gold on obsidian, neon only as an accent."""
+BG, BG2 = "#07060c", "#0d0b16"
+GOLD, GOLD_HI, GOLD_LO = "#E8C170", "#F8EBC0", "#9C6F22"
+CYAN, MAG, VIO, GRN = "#00F0FF", "#FF2E88", "#8B5CF6", "#39FF88"
+TXT, DIM = "#F3ECDC", "#D2C49E"
+CREAM, WARM = "#F1E9D8", "#E4D9BC"
+MONO = "'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace"
+SANS = "'Segoe UI','Helvetica Neue',Arial,sans-serif"
