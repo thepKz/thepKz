@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 28" width="1000" height="28" role="img" aria-label="divider">
+<title>divider</title>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8EBC0"/><stop offset=".5" stop-color="#E8C170"/><stop offset="1" stop-color="#9C6F22"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8C170"/><stop offset=".5" stop-color="#FF2E88"/><stop offset="1" stop-color="#00F0FF"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0b16"/><stop offset="1" stop-color="#07060c"/></linearGradient>
+<filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glow2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+<clipPath id="round"><rect width="1000" height="28" rx="14"/></clipPath>
+
+</defs>
+<g clip-path="url(#round)">
+<rect width="1000" height="28" fill="url(#panel)"/>
+<line x1="40" y1="14" x2="960" y2="14" stroke="url(#edge)" stroke-opacity=".6"/><path d="M500 4 L510 14 L500 24 L490 14 Z" fill="#07060c" stroke="#E8C170" stroke-width="1.5"/><circle cx="40" cy="14" r="3" fill="#00F0FF"><animate attributeName="cx" values="40;960;40" dur="6s" repeatCount="indefinite"/></circle>
+<rect width="1000" height="28" fill="url(#scan)"/>
+</g>
+<rect x=".75" y=".75" width="998.5" height="26.5" rx="14" fill="none" stroke="none"/>
+</svg>

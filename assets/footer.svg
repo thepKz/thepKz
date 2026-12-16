@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 130" width="1000" height="130" role="img" aria-label="Footer">
+<title>Footer</title>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8EBC0"/><stop offset=".5" stop-color="#E8C170"/><stop offset="1" stop-color="#9C6F22"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8C170"/><stop offset=".5" stop-color="#FF2E88"/><stop offset="1" stop-color="#00F0FF"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0b16"/><stop offset="1" stop-color="#07060c"/></linearGradient>
+<filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glow2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+<clipPath id="round"><rect width="1000" height="130" rx="14"/></clipPath>
+
+</defs>
+<g clip-path="url(#round)">
+<rect width="1000" height="130" fill="url(#panel)"/>
+<rect width="1000" height="130" fill="url(#panel)"/><path d="M0 70 Q25 58 50 70 T100 70 Q125 58 150 70 T200 70 Q225 58 250 70 T300 70 Q325 58 350 70 T400 70 Q425 58 450 70 T500 70 Q525 58 550 70 T600 70 Q625 58 650 70 T700 70 Q725 58 750 70 T800 70 Q825 58 850 70 T900 70 Q925 58 950 70 T1000 70" fill="none" stroke="#00F0FF" stroke-width="1.6" opacity=".7"><animateTransform attributeName="transform" type="translate" values="0 0;-100 0" dur="5s" repeatCount="indefinite"/></path><path d="M0 70 Q25 61 50 70 T100 70 Q125 61 150 70 T200 70 Q225 61 250 70 T300 70 Q325 61 350 70 T400 70 Q425 61 450 70 T500 70 Q525 61 550 70 T600 70 Q625 61 650 70 T700 70 Q725 61 750 70 T800 70 Q825 61 850 70 T900 70 Q925 61 950 70 T1000 70" fill="none" stroke="#FF2E88" stroke-width="1.6" opacity=".7"><animateTransform attributeName="transform" type="translate" values="0 0;-100 0" dur="7s" repeatCount="indefinite"/></path><path d="M0 70 Q25 64 50 70 T100 70 Q125 64 150 70 T200 70 Q225 64 250 70 T300 70 Q325 64 350 70 T400 70 Q425 64 450 70 T500 70 Q525 64 550 70 T600 70 Q625 64 650 70 T700 70 Q725 64 750 70 T800 70 Q825 64 850 70 T900 70 Q925 64 950 70 T1000 70" fill="none" stroke="#E8C170" stroke-width="1.6" opacity=".7"><animateTransform attributeName="transform" type="translate" values="0 0;-100 0" dur="9s" repeatCount="indefinite"/></path><text x="500" y="36" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace" font-size="12" letter-spacing="5" fill="#8A84A3">CONNECTION CLOSED  ·  THANKS FOR STOPPING BY</text><text x="500" y="112" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="16" letter-spacing="6" fill="url(#gold)">MADE WITH CODE &amp; CAFFEINE  ·  MAI TẤN THÉP  ·  2022—2026</text><path d="M10 26 V10 H26" fill="none" stroke="#E8C170" stroke-width="2" opacity=".9"/><path d="M990 26 V10 H974" fill="none" stroke="#E8C170" stroke-width="2" opacity=".9"/><path d="M10 104 V120 H26" fill="none" stroke="#E8C170" stroke-width="2" opacity=".9"/><path d="M990 104 V120 H974" fill="none" stroke="#E8C170" stroke-width="2" opacity=".9"/>
+<rect width="1000" height="130" fill="url(#scan)"/>
+</g>
+<rect x=".75" y=".75" width="998.5" height="128.5" rx="14" fill="none" stroke="url(#edge)" stroke-opacity=".55" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 64" width="1000" height="64" role="img" aria-label="03 TELEMETRY">
+<title>03 TELEMETRY</title>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8EBC0"/><stop offset=".5" stop-color="#E8C170"/><stop offset="1" stop-color="#9C6F22"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8C170"/><stop offset=".5" stop-color="#FF2E88"/><stop offset="1" stop-color="#00F0FF"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0b16"/><stop offset="1" stop-color="#07060c"/></linearGradient>
+<filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glow2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+<clipPath id="round"><rect width="1000" height="64" rx="14"/></clipPath>
+
+</defs>
+<g clip-path="url(#round)">
+<rect width="1000" height="64" fill="url(#panel)"/>
+<rect x="0" y="0" width="6" height="64" fill="url(#gold)"/><text x="30" y="40" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace" font-size="14" letter-spacing="3" fill="#FF2E88">03</text><text x="78" y="41" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="26" letter-spacing="6" fill="url(#gold)" filter="url(#glow)">TELEMETRY</text><text x="974" y="38" text-anchor="end" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace" font-size="12" letter-spacing="2" fill="#8A84A3">LIVE FROM GITHUB API</text><rect x="78" y="52" width="60" height="2" fill="#00F0FF"><animate attributeName="width" values="20;220;20" dur="4s" repeatCount="indefinite"/></rect>
+<rect width="1000" height="64" fill="url(#scan)"/>
+</g>
+<rect x=".75" y=".75" width="998.5" height="62.5" rx="14" fill="none" stroke="url(#edge)" stroke-opacity=".55" stroke-width="1.5"/>
+</svg>

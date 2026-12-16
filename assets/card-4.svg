@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 176" width="490" height="176" role="img" aria-label="Project: Minte">
+<title>Project: Minte</title>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8EBC0"/><stop offset=".5" stop-color="#E8C170"/><stop offset="1" stop-color="#9C6F22"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8C170"/><stop offset=".5" stop-color="#FF2E88"/><stop offset="1" stop-color="#00F0FF"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0b16"/><stop offset="1" stop-color="#07060c"/></linearGradient>
+<filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glow2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+<clipPath id="round"><rect width="490" height="176" rx="14"/></clipPath>
+
+</defs>
+<g clip-path="url(#round)">
+<rect width="490" height="176" fill="url(#panel)"/>
+<rect x="0" y="0" width="490" height="4" fill="#FF2E88"><animate attributeName="opacity" values=".4;1;.4" dur="3s" begin="-1.5s" repeatCount="indefinite"/></rect><text x="26" y="42" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace" font-size="11" letter-spacing="3" fill="#FF2E88">04 // AI AGENT · SOLO</text><text x="26" y="76" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="22" fill="#E9E4F5">Minte</text><text x="26" y="102" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#8A84A3">Bàn điều phối trợ lý AI</text><text x="26" y="122" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#8A84A3">có trí nhớ công ty.</text><rect x="26" y="138" width="79" height="22" rx="11" fill="#FF2E88" fill-opacity=".1" stroke="#FF2E88" stroke-opacity=".6"/><text x="36" y="153" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace" font-size="11" fill="#FF2E88">AI Agent</text><rect x="113.2" y="138" width="50" height="22" rx="11" fill="#FF2E88" fill-opacity=".1" stroke="#FF2E88" stroke-opacity=".6"/><text x="123.2" y="153" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace" font-size="11" fill="#FF2E88">Solo</text><rect x="170.8" y="138" width="64" height="22" rx="11" fill="#FF2E88" fill-opacity=".1" stroke="#FF2E88" stroke-opacity=".6"/><text x="180.8" y="153" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace" font-size="11" fill="#FF2E88">Memory</text><text x="466" y="153" text-anchor="end" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace" font-size="12" letter-spacing="1" fill="#8A84A3">minthep.com ↗</text><rect x="-120" y="0" width="90" height="176" fill="#fff" opacity="0.06" transform="skewX(-20)"><animate attributeName="x" values="-120;550" dur="6s" begin="2.4s" repeatCount="indefinite"/></rect><path d="M476 14 L476 34 M476 14 L456 14" stroke="#FF2E88" stroke-width="2" fill="none"/>
+<rect width="490" height="176" fill="url(#scan)"/>
+</g>
+<rect x=".75" y=".75" width="488.5" height="174.5" rx="14" fill="none" stroke="url(#edge)" stroke-opacity=".55" stroke-width="1.5"/>
+</svg>
