@@ -1,20 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 28" width="1000" height="28" role="img" aria-label="divider">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 44" width="1000" height="44" role="img" aria-label="divider">
 <title>divider</title>
 <defs>
 <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8EBC0"/><stop offset=".5" stop-color="#E8C170"/><stop offset="1" stop-color="#9C6F22"/></linearGradient>
-<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8C170"/><stop offset=".5" stop-color="#FF2E88"/><stop offset="1" stop-color="#00F0FF"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8EBC0"/><stop offset=".3" stop-color="#E8C170"/><stop offset=".55" stop-color="#9C6F22"/><stop offset=".8" stop-color="#E8C170"/><stop offset="1" stop-color="#F8EBC0"/></linearGradient>
 <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0b16"/><stop offset="1" stop-color="#07060c"/></linearGradient>
 <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="glow2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
-<clipPath id="round"><rect width="1000" height="28" rx="14"/></clipPath>
-
+<clipPath id="round"><rect width="1000" height="44" rx="14"/></clipPath>
+<linearGradient id="dl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8C170" stop-opacity="0"/><stop offset=".5" stop-color="#E8C170" stop-opacity=".9"/><stop offset="1" stop-color="#E8C170" stop-opacity="0"/></linearGradient>
 </defs>
 <g clip-path="url(#round)">
-<rect width="1000" height="28" fill="url(#panel)"/>
-<line x1="40" y1="14" x2="960" y2="14" stroke="url(#edge)" stroke-opacity=".6"/><path d="M500 4 L510 14 L500 24 L490 14 Z" fill="#07060c" stroke="#E8C170" stroke-width="1.5"/><circle cx="40" cy="14" r="3" fill="#00F0FF"><animate attributeName="cx" values="40;960;40" dur="6s" repeatCount="indefinite"/></circle>
-<rect width="1000" height="28" fill="url(#scan)"/>
+
+<line x1="30" y1="22" x2="970" y2="22" stroke="url(#dl)" stroke-width="1.4"/><circle r="3" cy="22" fill="#F8EBC0" filter="url(#glow)"><animate attributeName="cx" values="40;960;40" dur="7s" repeatCount="indefinite"/></circle><path d="M430 17 L435 22 L430 27 L425 22 Z" fill="#07060c" stroke="#E8C170" stroke-opacity="0.73"/><path d="M570 17 L575 22 L570 27 L565 22 Z" fill="#07060c" stroke="#E8C170" stroke-opacity="0.73"/><path d="M370 17 L375 22 L370 27 L365 22 Z" fill="#07060c" stroke="#E8C170" stroke-opacity="0.57"/><path d="M630 17 L635 22 L630 27 L625 22 Z" fill="#07060c" stroke="#E8C170" stroke-opacity="0.57"/><path d="M310 17 L315 22 L310 27 L305 22 Z" fill="#07060c" stroke="#E8C170" stroke-opacity="0.43"/><path d="M690 17 L695 22 L690 27 L685 22 Z" fill="#07060c" stroke="#E8C170" stroke-opacity="0.43"/><path d="M250 17 L255 22 L250 27 L245 22 Z" fill="#07060c" stroke="#E8C170" stroke-opacity="0.28"/><path d="M750 17 L755 22 L750 27 L745 22 Z" fill="#07060c" stroke="#E8C170" stroke-opacity="0.28"/><circle cx="500" cy="22" r="19" fill="none" stroke="#E8C170" stroke-opacity=".5" stroke-dasharray="2 4"><animateTransform attributeName="transform" type="rotate" values="0 500 22;360 500 22" dur="14s" repeatCount="indefinite"/></circle><g transform="translate(500 22)"><animateTransform attributeName="transform" additive="sum" type="translate" values="0 0;0 -9;0 0" dur="7.5s" begin="-0s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;.12 1;1 1;1 1" keyTimes="0;.18;.36;1" dur="6s" begin="0s" repeatCount="indefinite"/><circle r="11" fill="url(#gold)" stroke="#F8EBC0" stroke-width="1.2"/><circle r="9.0" fill="none" stroke="#9C6F22" stroke-width="1.2"/><rect x="-3.7" y="-3.7" width="7.5" height="7.5" fill="#07060c" stroke="#9C6F22" stroke-width="1"/><path d="M-6.1 -6.1 A8.8 8.8 0 0 1 2.2 -8.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/></g></g>
+
 </g>
-<rect x=".75" y=".75" width="998.5" height="26.5" rx="14" fill="none" stroke="none"/>
 </svg>

@@ -1,20 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 54" width="188" height="54" role="img" aria-label="EMAIL link">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60" role="img" aria-label="EMAIL link">
 <title>EMAIL link</title>
 <defs>
 <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8EBC0"/><stop offset=".5" stop-color="#E8C170"/><stop offset="1" stop-color="#9C6F22"/></linearGradient>
-<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8C170"/><stop offset=".5" stop-color="#FF2E88"/><stop offset="1" stop-color="#00F0FF"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8EBC0"/><stop offset=".3" stop-color="#E8C170"/><stop offset=".55" stop-color="#9C6F22"/><stop offset=".8" stop-color="#E8C170"/><stop offset="1" stop-color="#F8EBC0"/></linearGradient>
 <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0b16"/><stop offset="1" stop-color="#07060c"/></linearGradient>
 <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="glow2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
-<clipPath id="round"><rect width="188" height="54" rx="9"/></clipPath>
-
+<clipPath id="round"><rect width="200" height="60" rx="12"/></clipPath>
+<linearGradient id="shim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
 <g clip-path="url(#round)">
-<rect width="188" height="54" fill="url(#panel)"/>
-<rect x="1" y="1" width="186" height="52" rx="8" fill="#39FF88" fill-opacity=".07" stroke="#39FF88" stroke-opacity=".8"/><path d="M1 18 V1 H18" fill="none" stroke="#39FF88" stroke-width="2.5"/><path d="M187 36 V53 H170" fill="none" stroke="#39FF88" stroke-width="2.5"/><text x="94.0" y="25" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="700" font-size="15" letter-spacing="3" fill="#39FF88" filter="url(#glow)">EMAIL</text><text x="94.0" y="42" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace" font-size="10" letter-spacing="1" fill="#8A84A3">send a signal</text><rect x="0" y="0" width="30" height="54" fill="#39FF88" opacity="0"><animate attributeName="x" values="-30;188" dur="3.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.12;0" dur="3.5s" repeatCount="indefinite"/></rect>
-<rect width="188" height="54" fill="url(#scan)"/>
+<rect width="200" height="60" fill="url(#panel)"/>
+<rect width="200" height="60" fill="#39FF88" fill-opacity=".06"/><circle cx="34" cy="30" r="20" fill="#120d1a" stroke="#39FF88" stroke-width="1.8"/><circle cx="34" cy="30" r="25" fill="none" stroke="#39FF88" stroke-opacity=".5" stroke-dasharray="2 5"><animateTransform attributeName="transform" type="rotate" values="0 34 30;360 34 30" dur="16s" repeatCount="indefinite"/></circle><g transform="translate(34 30)"><rect x="-9" y="-6.5" width="18" height="13" rx="2.5" fill="none" stroke="#39FF88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8 -5 L0 2 L8 -5" fill="none" stroke="#39FF88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="68" y="28" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill="#39FF88">EMAIL</text><text x="68" y="45" font-family="'JetBrains Mono','Fira Code','SF Mono',Consolas,'Courier New',monospace" font-size="10" letter-spacing="1" fill="#E4D9BC">send a signal</text><rect x="-50" y="0" width="40" height="60" fill="url(#shim)" transform="skewX(-20)"><animate attributeName="x" values="-50;240" dur="4s" repeatCount="indefinite"/></rect>
+<rect width="200" height="60" fill="url(#scan)"/>
 </g>
-<rect x=".75" y=".75" width="186.5" height="52.5" rx="9" fill="none" stroke="url(#edge)" stroke-opacity=".55" stroke-width="1.5"/>
+<rect x=".75" y=".75" width="198.5" height="58.5" rx="12" fill="none" stroke="url(#edge)" stroke-opacity=".9" stroke-width="1.6"/>
+<rect x="5" y="5" width="190" height="50" rx="10" fill="none" stroke="#E8C170" stroke-opacity=".22"/>
 </svg>
